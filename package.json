@@ -1,0 +1,35 @@
+{
+  "name": "sycoscan",
+  "version": "1.0.0",
+  "description": "Zero-dep CLI + library that detects sycophantic patterns in LLM responses",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "sycoscan": "./bin/sycoscan.js"
+  },
+  "files": [
+    "src/",
+    "bin/"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "llm",
+    "sycophancy",
+    "ai-safety",
+    "nlp",
+    "chatgpt",
+    "anthropic",
+    "evaluation",
+    "lint"
+  ],
+  "author": "Ayubjon",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
