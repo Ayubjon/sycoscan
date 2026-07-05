@@ -96,6 +96,7 @@ echo "Absolutely! Happy to help!" | sycoscan
 | `--field <name>` | JSON field to read in batch mode (default: `content`) |
 | `--format text\|json\|tsv` | Output format (default: `text`) |
 | `--threshold <0–1>` | Exit code 1 if score ≥ threshold |
+| `--summary` | Print aggregate statistics for a batch scan |
 | `--show-spans` | Show matched spans and annotated text |
 | `--no-color` | Disable ANSI colour output |
 | `--help` | Show help |
@@ -113,10 +114,20 @@ echo "Absolutely! Happy to help!" | sycoscan
 
 ---
 
+### Batch summary
+
+```bash
+sycoscan --jsonl responses.jsonl --summary
+```
+
+Outputs aggregate stats: mean/median/p90/p95 score, verdict breakdown, top triggered categories, and the 5 most sycophantic responses.
+
+---
+
 ## Library API
 
 ```js
-import { scan, scanBatch } from 'sycoscan';
+import { scan, scanBatch, summarize } from 'sycoscan';
 
 // Single response
 const result = scan("Great question! You're absolutely right.");
@@ -144,6 +155,17 @@ const results = scanBatch(jsonlString, 'content');
 ### `scanBatch(jsonl: string, field?: string)`
 
 Scans each line of a JSONL string. Returns an array of scan results, one per line. Invalid JSON lines get `{ error: 'invalid JSON', score: null }`.
+
+### `summarize(results: ScanResult[])`
+
+Computes aggregate statistics over an array of scan results:
+
+```js
+const results = scanBatch(jsonlString);
+const stats = summarize(results);
+// { count, valid, mean, median, p90, p95, min, max,
+//   verdicts, topCategories, mostSycophantic }
+```
 
 ---
 
